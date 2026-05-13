@@ -28,12 +28,12 @@ export function useProductDatabase() {
         } catch (error) {
             throw error
 
-        }finally{
+        } finally {
             (await statement).finalizeAsync();
         }
     }
 
-    async function searchByName(name: string){
+    async function searchByName(name: string) {
 
         const query = 'SELECT * FROM products WHERE name LIKE ?';
         try {
@@ -47,7 +47,7 @@ export function useProductDatabase() {
     }
 
     async function update(data: ProductDatabase) {
-        
+
         const statement = database.prepareAsync(
             'UPDATE products SET name = $name, quantity = $quantity WHERE id = $id'
         );
@@ -58,17 +58,17 @@ export function useProductDatabase() {
                 $id: data.id,
                 $name: data.name,
                 $quantity: data.quantity
-            })        
-           
+            })
+
         } catch (error) {
             throw error
 
-        }finally{
+        } finally {
             (await statement).finalizeAsync();
         }
     }
 
-    async function remove(id: number){
+    async function remove(id: number) {
         try {
             await database.execAsync('DELETE FROM products WHERE id = ' + id)
         } catch (error) {
@@ -76,5 +76,15 @@ export function useProductDatabase() {
         }
     }
 
-    return { create, searchByName, update, remove }
+    async function show(id: number) {
+        try {
+            const query = "SELECT * FROM products WHERE id = ?";
+            const result = await database.getFirstAsync<ProductDatabase>(query, id);
+
+            return result;
+        } catch (error) {
+            console.log(error)
+        }
+    }
+    return { create, searchByName, update, remove, show }
 }

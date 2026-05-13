@@ -3,6 +3,7 @@ import { Input } from '@/components/input';
 import { Product } from '@/components/product';
 
 import { ProductDatabase, useProductDatabase } from '@/database/useProductDatabase';
+import { router } from 'expo-router';
 
 import { useEffect, useState } from 'react';
 import { Alert, FlatList, View } from 'react-native';
@@ -86,7 +87,7 @@ export default function Index() {
         await list()
     }
 
-    async function remove(id: number){
+    async function remove(id: number) {
         try {
             await productDatabase.remove(id);
 
@@ -126,12 +127,14 @@ export default function Index() {
             <FlatList
                 data={products}
                 keyExtractor={(item) => String(item.id)}
-                renderItem={({ item }) => 
-                <Product 
-                    data={item} 
-                    onPress={() => details(item)} 
-                    onDelete={()=> remove(Number(item.id))} 
-                />}
+                renderItem={({ item }) => (
+                    <Product
+                        data={item}
+                        onPress={() => details(item)}
+                        onDelete={() => remove(Number(item.id))}
+                        onView={() => router.navigate(`/details/${item.id}`)}
+                    />
+                )}
                 contentContainerStyle={{ gap: 12 }}
             />
         </View>

@@ -9,9 +9,10 @@ type Props = PressableProps & {
     }
 
     onDelete: () => void
+    onView: () => void
 }
 
-export function Product({ data, onDelete, ...rest }: Props) {
+export function Product({ data, onDelete, onView, ...rest }: Props) {
     return (
         <Pressable
             {...rest}
@@ -21,6 +22,10 @@ export function Product({ data, onDelete, ...rest }: Props) {
 
             <TouchableOpacity onPress={onDelete}>
                 <MaterialIcons name='delete' size={24} color={'red'} />
+            </TouchableOpacity>
+
+            <TouchableOpacity onPress={onView}>
+                <MaterialIcons name='visibility' size={24} color={'blue'} />
             </TouchableOpacity>
         </Pressable>
     )
